@@ -1,0 +1,110 @@
+{
+  "name": "成都岗位自动采集（登录态）",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "f6c90d8c-7a3d-4c1e-905a-9b69441171e5",
+      "name": "手动采集",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        64
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 14 * * *"
+            }
+          ]
+        }
+      },
+      "id": "1c8a66f7-0c74-4d50-ad8a-7dbc64c89bfb",
+      "name": "每天北京时间14点",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        288
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8765/collect",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Job-Run",
+              "value": "1"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 900000
+        }
+      },
+      "id": "4c60075c-55b1-442f-9538-2650287ccf54",
+      "name": "采集并更新成都岗位",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        304,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 成都岗位自动采集\n每天 14:00（北京时间）执行，也可手动测试。\n\n本机服务：http://127.0.0.1:8765\n采集范围：运营、销售、行政，每类最多10条首屏结果。\n\n成功：去重更新岗位数据和页面。\n失败：n8n执行失败，页面保留上次数据并显示错误。\n\n运行条件：电脑开机联网；n8n、采集服务保持运行；BOSS登录有效。\n发布时间不在本次范围。",
+        "height": 400,
+        "width": 400
+      },
+      "id": "eafb677c-b2ca-430c-80ba-404a454e2341",
+      "name": "运行说明",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        608,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "手动采集": {
+      "main": [
+        [
+          {
+            "node": "采集并更新成都岗位",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "每天北京时间14点": {
+      "main": [
+        [
+          {
+            "node": "采集并更新成都岗位",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Shanghai",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "active": false
+}

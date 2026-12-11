@@ -1,0 +1,10 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+data/*
+!data/.gitkeep
+crawler/assets/chrome_user_data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm

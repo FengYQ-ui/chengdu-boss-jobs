@@ -1,0 +1,255 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>成都岗位观察站</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#17283d;font:16px/1.6 'Microsoft YaHei',sans-serif}aside{position:fixed;inset:0 auto 0 0;width:220px;background:#112b35;color:#d5e5e9;padding:34px 24px}aside h2{color:#fff;font-size:22px;margin:0 0 4px}aside small{color:#91adb7}nav{margin-top:50px}nav a{display:block;color:#b8d0d7;text-decoration:none;padding:13px;border-radius:8px;margin:8px 0}nav a:first-child{background:#214650;color:#fff}.aside-bottom{position:absolute;bottom:32px;font-size:14px;color:#9cb8bf}main{margin-left:220px;padding:32px 42px;max-width:1680px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}h1{font-size:32px;margin:4px 0}.muted{color:#66788b}p{margin:5px 0 16px}.eyebrow{color:#087c79;letter-spacing:2px;font-size:14px;font-weight:bold}button,.button{border:1px solid #cbd6df;background:white;border-radius:7px;padding:10px 15px;color:#21424b;cursor:pointer;font:inherit;text-decoration:none}button:hover{background:#e9f7f5}.primary{background:#087c79;color:#fff;border-color:#087c79}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0}.card{background:#fff;border:1px solid #e1e8ee;border-radius:12px;padding:20px 24px}.number{font-size:34px;font-weight:700;margin-top:6px}.card small{font-size:14px;color:#66788b}.status{padding:15px 18px;border-radius:9px;background:#e3f3ee;color:#176c55;margin-bottom:24px}.status.partial,.status.failed{background:#fff0e8;color:#8f381a}.status.running{background:#e7effb;color:#284d80}.panel{background:#fff;border:1px solid #e1e8ee;border-radius:12px;padding:16px 18px 14px;margin-bottom:14px;display:flex;flex-direction:column;gap:12px}.filter-top{display:flex;gap:12px;align-items:center}.filter-top input{flex:1;min-width:0}.filter-groups{display:flex;flex-direction:column;gap:8px}.group{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end}.group-name{flex:0 0 42px;font-size:13px;font-weight:700;color:#087c79;padding-bottom:10px}.group select{min-width:128px}.field{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#66788b}.field[hidden]{display:none}.schedule{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;background:#fff;border:1px solid #e1e8ee;border-radius:12px;padding:14px 16px;margin-bottom:14px}#plan-text{color:#087c79;font-weight:700;padding-bottom:8px}input,select{padding:11px 13px;border:1px solid #cbd6df;border-radius:7px;font:inherit;background:white;color:#24384d}input{flex:1;min-width:220px}select{min-width:120px}.chooser{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:10px;border-top:1px solid #eef2f6}.chooser .group-name{flex:0 0 auto;padding-bottom:0;margin-right:2px}.chooser label{display:inline-flex;align-items:center;gap:6px;margin:0;padding:5px 12px;border:1px solid #d7e2ea;border-radius:999px;background:#f6f9fb;font-size:13px;color:#24384d;cursor:pointer;white-space:nowrap}.chooser label.on{background:#e7f6f4;border-color:#9ed4d0;color:#0c5c59}.chooser input{margin:0;accent-color:#087c79}.tablebox{overflow:auto;background:#fff;border:1px solid #e0e7ef;border-radius:12px}table{width:100%;border-collapse:collapse;min-width:840px}th{text-align:left;padding:15px 18px;background:#edf3f7;font-size:14px;color:#586c7f;white-space:nowrap}td{padding:19px 18px;border-top:1px solid #e8edf2;vertical-align:top;font-size:14px}td a{font-size:16px;color:#1d394b;text-decoration:none;font-weight:600}td a:hover{color:#087c79;text-decoration:underline}.salary{color:#087c79;font-weight:700;font-size:16px;white-space:nowrap}.tag{display:inline-block;background:#eef4f8;border-radius:4px;padding:2px 8px;font-size:13px;color:#526d7c}.online{color:#087c79;font-weight:700}.foot{display:flex;justify-content:space-between;padding:14px 0;color:#687e8f;font-size:14px}.workflow{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.step{background:#edf4f6;border-radius:6px;padding:10px 14px}.history{margin-top:24px}.history p{font-size:14px}footer{font-size:14px;color:#6c8090;margin-top:26px}@media(max-width:900px){aside{display:none}main{margin:0;padding:24px}.cards{gap:10px}.card{padding:16px}.top{align-items:flex-start;flex-direction:column}}@media(max-width:540px){.cards{grid-template-columns:1fr}.number{font-size:27px}.group{align-items:stretch}.group-name{padding:8px 0 0}.group select{flex:1;min-width:0}h1{font-size:28px}}#task-status{color:#8f381a;font-size:14px;align-self:center;max-width:460px}#jobname{min-width:240px}</style>
+<aside><h2>成都岗位观察站</h2><small>CHENGDU JOB WATCH</small><nav><a href="#">岗位清单</a><a href="#flow">自动化流程</a><a href="http://127.0.0.1:5678/home" target="_blank" rel="noopener">打开 n8n</a></nav><div class="aside-bottom">BOSS 直聘公开岗位<br>本地采集与展示<br>时区：北京时间</div></aside>
+<main><div class="top"><div><div class="eyebrow">成都 / 岗位数据</div><h1>把岗位变化，放在一张清单里。</h1><p class="muted">真实采集、按岗位链接去重。采集已暂停，清单里只保留已经写全的岗位。</p></div><button id="refresh">刷新数据</button></div>
+<div class="cards"><div class="card"><small>累计收录岗位</small><div class="number" id="total">—</div><small>历史保留，不代表全部仍在招聘</small></div><div class="card"><small>最近一次成功采集</small><div class="number" id="fetched">—</div><small id="success">正在加载</small></div><div class="card"><small>计划采集频率</small><div class="number" id="plan" style="font-size:22px">每天 09:00</div><small id="plan-hint">选定的时间会写到 n8n 画布上的定时节点</small></div></div>
+<div class="schedule"><label class="field">定时爬取<select id="freq" aria-label="定时爬取"><option value="每天">每天</option><option value="每周">每周</option><option value="每月">每月</option></select></label><label class="field" id="week-field" hidden>周几<select id="weekday" aria-label="周几"></select></label><label class="field" id="month-field" hidden>日期<select id="monthday" aria-label="日期"></select></label><label class="field">时间<select id="hour" aria-label="时间"></select></label><span id="plan-text"></span><button id="start-task" class="primary" type="button">开始定时爬取</button><span id="task-status"></span></div>
+<div class="panel"><div class="filter-top"><input id="search" aria-label="搜索岗位或公司" placeholder="搜索岗位名称或公司"><button id="export" type="button">导出当前列表</button></div><div class="filter-groups"><div class="group"><span class="group-name">地区</span><label class="field">省<select id="province" aria-label="省"><option value="">全部省份</option></select></label><label class="field">市<select id="city" aria-label="市"><option value="">全部城市</option></select></label><label class="field">区域<select id="district" aria-label="区域"><option value="">全部区域</option></select></label></div><div class="group"><span class="group-name">岗位</span><label class="field">大类<select id="job-major" aria-label="岗位大类"></select></label><label class="field">分类<select id="job-group" aria-label="岗位分类"></select></label><label class="field">具体岗位<select id="job" aria-label="具体岗位"></select></label></div><div class="group"><span class="group-name">条件</span><label class="field">求职类型<select id="employment" aria-label="求职类型"><option value="">全部类型</option></select></label><label class="field">学历<select id="education" aria-label="学历要求"><option value="">全部学历</option></select></label><label class="field">公司规模<select id="scale" aria-label="公司规模"><option value="">全部规模</option></select></label><label class="field">薪资排序<select id="salary-sort" aria-label="薪资排序"><option value="">默认</option><option value="desc">从高到低</option><option value="asc">从低到高</option></select></label></div></div><div class="chooser" id="chooser"></div></div>
+<div class="tablebox"><table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table></div><div class="foot"><span id="count"></span><span>点击岗位名称查看原始页面。列的勾选保存在本机浏览器。</span></div>
+<section class="card" id="flow"><strong>自动化流程</strong><div class="workflow"><span class="step">n8n 定时 / 手动触发</span><span class="step">登录态浏览器采集</span><span class="step">成都校验与链接去重</span><span class="step">更新本地数据</span><span class="step">页面自动读取</span></div><small><span id="scope">正在读取采集范围…</span> 已获取页面及时保存；遇到验证停止，未完成批次标注部分完成，不冒充全部成功。</small></section>
+<section class="card history"><strong>最近运行记录</strong><div id="history"></div></section><footer>数据来自 BOSS 直聘。先选省，再展开该省的市。岗位按 BOSS 直聘的分类依次展开：大类、分类、具体岗位。点「开始定时爬取」会按当前定时和所选岗位开始一轮成都采集。</footer></main>
+<script>
+const COLUMNS=[
+ {id:'title',label:'岗位',on:true},
+ {id:'company',label:'公司',on:true},
+ {id:'salary',label:'薪资',on:true},
+ {id:'employment',label:'求职类型',on:true},
+ {id:'scale',label:'公司规模',on:true},
+ {id:'education',label:'学历要求',on:true},
+ {id:'experience',label:'经验',on:false},
+ {id:'district',label:'区域',on:true},
+ {id:'category',label:'类别',on:false},
+ {id:'seen',label:'最近采集时间',on:false}
+];
+let data={jobs:[]},visible=[];
+const $=id=>document.getElementById(id);
+const fmt=s=>s?new Date(s).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false}):'暂无';
+function text(tag,value,cls){const e=document.createElement(tag);e.textContent=value||'未提供';if(cls)e.className=cls;return e}
+function shown(){return COLUMNS.filter(c=>c.on)}
+function loadCols(){try{const saved=JSON.parse(localStorage.getItem('chengdu-job-cols')||'null');if(!Array.isArray(saved))return;COLUMNS.forEach(c=>{c.on=saved.includes(c.id)})}catch(e){}}
+function saveCols(){localStorage.setItem('chengdu-job-cols',JSON.stringify(COLUMNS.filter(c=>c.on).map(c=>c.id)))}
+function buildChooser(){const box=$('chooser');box.replaceChildren();const name=document.createElement('span');name.className='group-name';name.textContent='显示列';box.append(name);COLUMNS.forEach(c=>{const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=c.on;const sync=()=>label.classList.toggle('on',input.checked);sync();input.addEventListener('change',()=>{c.on=input.checked;sync();saveCols();render()});label.append(input,document.createTextNode(c.label));box.append(label)})}
+function field(r,id){if(id==='employment')return r.employmentType||'';if(id==='scale')return r.companyScale||'';if(id==='education')return r.education||'';return ''}
+function selected(id,value){const v=$(id).value;if(!v)return true;if(v==='__missing__')return !value;return value===v}
+/* REGIONS_START */const REGIONS = [{"province": "北京", "cities": ["北京"]}, {"province": "天津", "cities": ["天津"]}, {"province": "河北", "cities": ["石家庄", "唐山", "秦皇岛", "邯郸", "邢台", "保定", "张家口", "承德", "沧州", "廊坊", "衡水"]}, {"province": "山西", "cities": ["太原", "大同", "阳泉", "长治", "晋城", "朔州", "晋中", "运城", "忻州", "临汾", "吕梁"]}, {"province": "内蒙古", "cities": ["呼和浩特", "包头", "乌海", "赤峰", "通辽", "鄂尔多斯", "呼伦贝尔", "巴彦淖尔", "乌兰察布", "兴安盟", "锡林郭勒", "阿拉善"]}, {"province": "辽宁", "cities": ["沈阳", "大连", "鞍山", "抚顺", "本溪", "丹东", "锦州", "营口", "阜新", "辽阳", "盘锦", "铁岭", "朝阳", "葫芦岛"]}, {"province": "吉林", "cities": ["长春", "吉林", "四平", "辽源", "通化", "白山", "松原", "白城", "延边"]}, {"province": "黑龙江", "cities": ["哈尔滨", "齐齐哈尔", "鸡西", "鹤岗", "双鸭山", "大庆", "伊春", "佳木斯", "七台河", "牡丹江", "黑河", "绥化", "大兴安岭"]}, {"province": "上海", "cities": ["上海"]}, {"province": "江苏", "cities": ["南京", "无锡", "徐州", "常州", "苏州", "南通", "连云港", "淮安", "盐城", "扬州", "镇江", "泰州", "宿迁"]}, {"province": "浙江", "cities": ["杭州", "宁波", "温州", "嘉兴", "湖州", "绍兴", "金华", "衢州", "舟山", "台州", "丽水"]}, {"province": "安徽", "cities": ["合肥", "芜湖", "蚌埠", "淮南", "马鞍山", "淮北", "铜陵", "安庆", "黄山", "滁州", "阜阳", "宿州", "六安", "亳州", "池州", "宣城"]}, {"province": "福建", "cities": ["福州", "厦门", "莆田", "三明", "泉州", "漳州", "南平", "龙岩", "宁德"]}, {"province": "江西", "cities": ["南昌", "景德镇", "萍乡", "九江", "新余", "鹰潭", "赣州", "吉安", "宜春", "抚州", "上饶"]}, {"province": "山东", "cities": ["济南", "青岛", "淄博", "枣庄", "东营", "烟台", "潍坊", "济宁", "泰安", "威海", "日照", "临沂", "德州", "聊城", "滨州", "菏泽"]}, {"province": "河南", "cities": ["郑州", "开封", "洛阳", "平顶山", "安阳", "鹤壁", "新乡", "焦作", "濮阳", "许昌", "漯河", "三门峡", "南阳", "商丘", "信阳", "周口", "驻马店", "济源"]}, {"province": "湖北", "cities": ["武汉", "黄石", "十堰", "宜昌", "襄阳", "鄂州", "荆门", "孝感", "荆州", "黄冈", "咸宁", "随州", "恩施", "仙桃", "潜江", "天门", "神农架"]}, {"province": "湖南", "cities": ["长沙", "株洲", "湘潭", "衡阳", "邵阳", "岳阳", "常德", "张家界", "益阳", "郴州", "永州", "怀化", "娄底", "湘西"]}, {"province": "广东", "cities": ["广州", "韶关", "深圳", "珠海", "汕头", "佛山", "江门", "湛江", "茂名", "肇庆", "惠州", "梅州", "汕尾", "河源", "阳江", "清远", "东莞", "中山", "潮州", "揭阳", "云浮"]}, {"province": "广西", "cities": ["南宁", "柳州", "桂林", "梧州", "北海", "防城港", "钦州", "贵港", "玉林", "百色", "贺州", "河池", "来宾", "崇左"]}, {"province": "海南", "cities": ["海口", "三亚", "三沙", "儋州", "五指山", "琼海", "文昌", "万宁", "东方", "定安", "屯昌", "澄迈", "临高", "白沙", "昌江", "乐东", "陵水", "保亭", "琼中"]}, {"province": "重庆", "cities": ["重庆"]}, {"province": "四川", "cities": ["成都", "自贡", "攀枝花", "泸州", "德阳", "绵阳", "广元", "遂宁", "内江", "乐山", "南充", "眉山", "宜宾", "广安", "达州", "雅安", "巴中", "资阳", "阿坝", "甘孜", "凉山"]}, {"province": "贵州", "cities": ["贵阳", "六盘水", "遵义", "安顺", "毕节", "铜仁", "黔西南", "黔东南", "黔南"]}, {"province": "云南", "cities": ["昆明", "曲靖", "玉溪", "保山", "昭通", "丽江", "普洱", "临沧", "楚雄", "红河", "文山", "西双版纳", "大理", "德宏", "怒江", "迪庆"]}, {"province": "西藏", "cities": ["拉萨", "日喀则", "昌都", "林芝", "山南", "那曲", "阿里"]}, {"province": "陕西", "cities": ["西安", "铜川", "宝鸡", "咸阳", "渭南", "延安", "汉中", "榆林", "安康", "商洛"]}, {"province": "甘肃", "cities": ["兰州", "嘉峪关", "金昌", "白银", "天水", "武威", "张掖", "平凉", "酒泉", "庆阳", "定西", "陇南", "临夏", "甘南"]}, {"province": "青海", "cities": ["西宁", "海东", "海北", "黄南", "海南州", "果洛", "玉树", "海西"]}, {"province": "宁夏", "cities": ["银川", "石嘴山", "吴忠", "固原", "中卫"]}, {"province": "新疆", "cities": ["乌鲁木齐", "克拉玛依", "吐鲁番", "哈密", "昌吉", "博尔塔拉", "巴音郭楞", "阿克苏", "克孜勒苏", "喀什", "和田", "伊犁", "塔城", "阿勒泰", "石河子", "阿拉尔", "图木舒克", "五家渠", "北屯", "铁门关", "双河", "可克达拉", "昆玉", "胡杨河", "新星"]}, {"province": "香港", "cities": ["香港"]}, {"province": "澳门", "cities": ["澳门"]}, {"province": "台湾", "cities": ["台北", "新北", "桃园", "台中", "台南", "高雄", "基隆", "新竹", "嘉义", "宜兰", "苗栗", "彰化", "南投", "云林", "屏东", "台东", "花莲", "澎湖", "金门", "连江"]}];/* REGIONS_END */
+/* POSITIONS_START */const POSITIONS = [{"name": "互联网/AI", "groups": [{"name": "后端开发", "jobs": ["Java", "C/C++", "PHP", "Python", "C#", ".NET", "Golang", "Node.js", "语音/视频/图形开发", "高性能计算工程师", "GIS工程师", "区块链工程师", "全栈工程师", "软件项目经理", "其他后端开发"]}, {"name": "前端/移动开发", "jobs": ["前端开发工程师", "Android", "iOS", "U3D", "UE4", "Cocos", "技术美术", "鸿蒙开发工程师"]}, {"name": "测试", "jobs": ["测试工程师", "软件测试", "自动化测试", "功能测试", "测试开发", "硬件测试", "游戏测试", "性能测试", "渗透测试", "测试经理"]}, {"name": "运维/技术支持", "jobs": ["运维工程师", "IT技术支持", "网络工程师", "网络安全", "系统工程师", "运维开发工程师", "系统管理员", "DBA", "电脑/打印机维修", "系统安全", "技术文档工程师"]}, {"name": "人工智能", "jobs": ["图像算法", "自然语言处理算法", "大模型算法", "数据挖掘", "规控算法", "SLAM算法", "推荐算法", "搜索算法", "语音算法", "风控算法", "高性能计算工程师", "算法工程师", "算法研究员", "机器学习", "深度学习", "自动驾驶系统工程师", "数据标注/AI训练师"]}, {"name": "销售技术支持", "jobs": ["售前技术支持", "售后技术支持", "销售技术支持", "客户成功"]}, {"name": "数据", "jobs": ["数据分析师", "数据开发", "数据仓库", "ETL工程师", "数据挖掘", "数据架构师", "爬虫工程师", "数据采集", "数据治理"]}, {"name": "技术项目管理", "jobs": ["项目经理/主管", "软件项目经理", "实施工程师", "实施顾问", "需求分析工程师", "项目专员/助理"]}, {"name": "高端技术职位", "jobs": ["技术经理", "架构师", "技术总监", "CTO/CIO", "技术合伙人", "运维总监"]}, {"name": "其他技术职位", "jobs": ["其他技术职位"]}]}, {"name": "电子/电气/通信", "groups": [{"name": "电子/硬件开发", "jobs": ["电子工程师", "硬件工程师", "嵌入式软件工程师", "FPGA开发", "单片机", "驱动开发工程师", "PCB工程师", "电子维修技术员", "射频工程师", "电路设计", "系统集成", "光学工程师", "DSP开发", "电源工程师", "电池工程师", "电声工程师"]}, {"name": "半导体/芯片", "jobs": ["集成电路IC设计", "数字IC验证工程师", "模拟版图设计工程师", "芯片测试工程师", "DFT工程师", "FAE", "数字前端设计师", "数字后端工程师", "模拟IC设计工程师"]}, {"name": "电气/自动化", "jobs": ["电气工程师", "电气设计工程师", "自动化工程师", "机电工程师", "建筑机电工程师", "电力工程师"]}, {"name": "技术项目管理", "jobs": ["项目经理/主管", "实施工程师", "实施顾问", "硬件项目经理", "项目专员/助理"]}, {"name": "通信", "jobs": ["通信项目专员", "通信项目经理", "通信技术工程师", "通信研发工程师", "数据通信工程师", "通信标准化工程师", "网络工程师", "宽带装维", "无线/天线工程师"]}, {"name": "销售技术支持", "jobs": ["售前技术支持", "售后技术支持", "销售技术支持"]}, {"name": "运维/技术支持", "jobs": ["运维工程师", "系统工程师", "技术文档工程师"]}]}, {"name": "产品", "groups": [{"name": "产品经理", "jobs": ["产品经理", "产品专员/助理", "产品总监", "用户研究", "电商产品经理", "AI产品经理", "数据产品经理", "移动产品经理", "金融产品经理", "跨境电商产品开发", "化妆品产品经理", "硬件产品经理", "需求分析工程师"]}, {"name": "游戏策划/制作", "jobs": ["游戏策划", "系统策划", "游戏数值策划", "游戏制作人"]}]}, {"name": "客服/运营", "groups": [{"name": "客服", "jobs": ["客服专员", "客服主管", "客服经理", "网络客服", "电话客服", "售后客服", "售前客服"]}, {"name": "内容运营", "jobs": ["新媒体运营", "直播运营", "视频运营", "内容运营", "微信运营"]}, {"name": "电商运营", "jobs": ["国内电商运营", "跨境电商运营", "品类运营", "淘宝运营", "天猫运营", "京东运营", "拼多多运营", "亚马逊运营", "跨境电商产品开发", "阿里国际站运营"]}, {"name": "业务运营", "jobs": ["运营助理/专员", "产品运营", "用户运营", "商家运营", "数据/策略运营", "社群运营", "游戏运营", "网站运营", "内容审核", "数据标注/AI训练师", "外卖运营"]}, {"name": "线下运营", "jobs": ["线下拓展运营", "商场运营"]}, {"name": "编辑", "jobs": ["文案编辑", "主编/副主编", "网站编辑", "医学编辑"]}, {"name": "高端运营职位", "jobs": ["运营经理/主管", "运营总监", "COO", "客服总监"]}, {"name": "其他运营职位", "jobs": ["其他运营职位"]}]}, {"name": "销售", "groups": [{"name": "销售", "jobs": ["销售专员", "电话销售", "网络销售", "渠道销售", "大客户代表", "客户经理", "BD经理", "销售工程师"]}, {"name": "销售管理", "jobs": ["销售经理/主管", "销售总监", "销售VP", "城市经理", "区域总监"]}, {"name": "销售行政/商务", "jobs": ["销售助理", "销售运营", "商务专员", "商务经理", "商务总监", "招商", "客户成功", "业务跟单"]}, {"name": "外贸销售", "jobs": ["外贸业务员", "外贸经理", "货代/物流销售", "海外销售"]}, {"name": "教培销售", "jobs": ["课程顾问", "留学顾问"]}, {"name": "汽车销售", "jobs": ["汽车销售", "汽车配件销售"]}, {"name": "房地产销售/招商", "jobs": ["置业顾问", "地产中介", "地产招商"]}, {"name": "服务业销售", "jobs": ["导购", "服装导购", "珠宝销售", "美容顾问", "化妆品导购", "家装导购", "会籍顾问", "旅游顾问"]}, {"name": "医疗销售", "jobs": ["医药代表", "医疗器械销售", "药店店员", "药店店长", "医美咨询", "健康顾问", "口腔咨询师"]}, {"name": "广告/会展销售", "jobs": ["广告销售", "会展活动销售", "会议活动销售"]}, {"name": "金融销售", "jobs": ["理财顾问", "保险顾问", "证券经纪人", "机构业务经理"]}, {"name": "其他销售职位", "jobs": ["其他销售职位"]}]}, {"name": "人力/行政/法务", "groups": [{"name": "人力资源", "jobs": ["人力资源专员/助理", "人力资源经理/主管", "人力资源总监", "招聘", "HRBP", "培训", "员工关系", "组织发展", "企业文化", "薪酬绩效", "猎头顾问"]}, {"name": "行政", "jobs": ["行政专员/助理", "行政经理/主管", "行政总监", "前台", "后勤", "经理助理", "文员", "企业党建", "档案管理", "商务司机", "项目专员/助理", "录入员"]}, {"name": "法律服务", "jobs": ["法务专员/助理", "法务经理/主管", "法务总监", "法律顾问", "律师"]}, {"name": "其他职能职位", "jobs": ["其他职能职位"]}]}, {"name": "财务/审计/税务", "groups": [{"name": "会计", "jobs": ["会计", "总账会计", "成本会计", "结算会计", "外勤会计", "建筑/工程会计"]}, {"name": "审计/税务", "jobs": ["审计", "税务"]}, {"name": "高级财务职位", "jobs": ["财务经理/主管", "财务总监/VP", "CFO", "资金管理"]}, {"name": "其他财务岗位", "jobs": ["出纳", "风控", "财务顾问", "财务分析/财务BP"]}]}, {"name": "技工/普工", "groups": [{"name": "普工", "jobs": ["普工/操作工", "包装工", "学徒工", "搬运工/装卸工", "组装工"]}, {"name": "机械加工", "jobs": ["焊工", "氩弧焊工", "车工", "钳工", "切割工", "钣金工", "注塑工", "折弯工", "磨工", "模具工", "铣工", "抛光工", "喷塑工", "钻工", "铆工", "电镀工"]}, {"name": "技工", "jobs": ["电工", "弱电工", "机修工", "CNC数控操机/编程员", "木工", "油漆工", "锅炉工"]}, {"name": "运输设备操作", "jobs": ["叉车工", "铲车/挖掘机司机"]}]}, {"name": "生产制造", "groups": [{"name": "普工", "jobs": ["普工/操作工", "包装工", "学徒工", "搬运工/装卸工", "组装工"]}, {"name": "机械加工", "jobs": ["焊工", "氩弧焊工", "车工", "钳工", "切割工", "钣金工", "注塑工", "折弯工", "磨工", "模具工", "铣工", "抛光工", "喷塑工", "钻工", "铆工", "电镀工"]}, {"name": "技工", "jobs": ["电工", "弱电工", "机修工", "CNC数控操机/编程员", "木工", "油漆工", "锅炉工"]}, {"name": "运输设备操作", "jobs": ["叉车工", "铲车/挖掘机司机"]}, {"name": "质量管理", "jobs": ["质量管理/测试工程师", "质检员", "实验室技术员", "体系工程师", "体系审核员", "产品认证工程师", "失效分析工程师", "可靠度工程师", "供应商质量工程师", "医疗器械生产/质量管理", "汽车质量工程师", "计量工程师"]}, {"name": "机械设计/制造", "jobs": ["机械工程师", "机械结构工程师", "家电/3C结构工程师", "工艺工程师", "设备维修保养工程师", "机械设备工程师", "机电工程师", "机械制图员", "模具工程师", "夹具工程师", "材料工程师", "工业工程师(IE)", "仿真工程师", "热设计工程师", "注塑工程师", "焊接工程师", "铸造/锻造工程师", "液压工程师", "冲压工程师", "装配工程师", "电机工程师", "生产制造项目经理"]}, {"name": "电气/自动化", "jobs": ["电气工程师", "电气设计工程师", "自动化工程师", "电力工程师"]}, {"name": "生产营运", "jobs": ["车间主任", "生产组长/拉长", "生产总监", "厂长", "生产跟单/文员", "生产计划/物料管理(PMC)", "生产设备管理", "厂务"]}, {"name": "生产安全", "jobs": ["生产安全员", "EHS工程师"]}, {"name": "化工", "jobs": ["实验室技术员", "化工工程师", "食品/饮料研发", "化妆品研发", "涂料研发", "化工项目经理"]}, {"name": "服装/纺织/皮革", "jobs": ["服装/纺织/皮革跟单", "打样/制版", "服装/纺织设计", "鞋类设计师", "面料辅料开发", "缝纫工", "样衣工", "裁剪工"]}, {"name": "新能源汽车", "jobs": ["电池工程师", "电机工程师"]}, {"name": "汽车研发/制造", "jobs": ["汽车项目管理", "汽车质量工程师", "汽车工艺工程师", "汽车设计", "线束设计", "车身工程师", "汽车造型设计", "汽车零部件设计", "汽车电子工程师", "自动驾驶系统工程师", "动力系统工程师", "内外饰设计工程师", "底盘工程师", "总布置工程师"]}, {"name": "环保", "jobs": ["EHS工程师", "环境采样/检测员", "环评工程师", "环保工程师", "碳排放管理师"]}, {"name": "其他生产制造职位", "jobs": ["其他生产制造职位"]}]}, {"name": "零售/生活服务", "groups": [{"name": "零售", "jobs": ["店员/营业员", "收银", "导购", "服装导购", "珠宝销售", "化妆品导购", "家装导购", "理货/陈列员", "促销员", "防损员", "门店店长", "储备店长", "督导/巡店", "卖场经理", "商场运营"]}, {"name": "美容美发", "jobs": ["美容师", "美容店长", "美体师", "美容顾问", "美容导师", "美甲美睫师", "纹绣师", "发型师", "美发助理/学徒", "养发师", "化妆/造型/服装"]}, {"name": "理疗保健", "jobs": ["理疗师", "产后康复师", "针灸推拿", "按摩师", "足疗师", "采耳师", "营养师/健康管理师", "康复治疗师"]}, {"name": "家政/保洁", "jobs": ["保洁", "保洁主管", "保姆", "月嫂", "育婴师", "护工", "收纳师"]}, {"name": "安保服务", "jobs": ["保安", "保安主管/队长", "消防中控员", "押运员", "安检员", "消防维保员"]}, {"name": "维修服务", "jobs": ["家电维修", "手机维修", "电脑/打印机维修", "电动车/摩托车维修"]}, {"name": "汽车服务", "jobs": ["汽车维修", "汽车美容", "洗车工", "汽车改装", "汽车服务顾问", "4S店店长/维修站长", "二手车评估师", "汽车查勘定损", "加油员"]}, {"name": "宠物服务", "jobs": ["宠物美容", "宠物医生"]}, {"name": "运动健身", "jobs": ["健身教练", "舞蹈老师", "篮球教练", "瑜伽老师", "游泳教练", "跆拳道教练", "武术教练", "轮滑教练", "救生员", "乒乓球教练", "足球教练", "羽毛球教练", "拳击教练", "体育/体能老师", "网球教练"]}, {"name": "驾驶员", "jobs": ["网约车司机", "代驾司机", "驾校教练", "商务司机", "货运司机", "客运司机", "无人机飞手"]}, {"name": "其他服务业职位", "jobs": ["花艺师", "婚礼策划", "网吧网管", "会籍顾问", "旅游顾问", "验光师", "摄影/摄像师", "剧本杀主持人", "儿童引导师", "游戏陪玩", "台球教练/助教", "其他服务业职位"]}]}, {"name": "餐饮", "groups": [{"name": "前厅", "jobs": ["服务员", "收银", "礼仪/迎宾/接待", "传菜员"]}, {"name": "后厨", "jobs": ["餐饮学徒", "厨师", "中餐厨师", "烧烤师傅", "西餐厨师", "日料厨师", "凉菜厨师", "面点师", "后厨", "配菜打荷", "洗碗工", "水台/水产员"]}, {"name": "餐饮管理", "jobs": ["餐饮店长", "餐饮前厅经理/领班", "储备店长", "厨师长", "行政总厨", "餐饮督导"]}, {"name": "甜点饮品", "jobs": ["咖啡师", "茶艺师", "奶茶店店员", "调酒师", "面包/烘焙师", "蛋糕/裱花师"]}, {"name": "其他餐饮岗位", "jobs": ["送餐员", "外卖运营"]}]}, {"name": "酒店/旅游", "groups": [{"name": "酒店", "jobs": ["酒店前台", "礼仪/迎宾/接待", "客房服务员", "酒店经理", "酒店前厅经理", "客房经理", "民宿管家"]}, {"name": "旅游服务", "jobs": ["旅游顾问", "导游", "旅游产品经理", "讲解员", "计调", "票务员", "签证专员"]}, {"name": "其他旅游职位", "jobs": ["其他旅游职位"]}]}, {"name": "教育培训", "groups": [{"name": "教师", "jobs": ["教师", "英语教师", "助教", "数学教师", "语文教师", "高中教师", "初中教师", "小学教师", "家教", "物理教师", "化学教师", "理科教师", "日语教师", "生物教师", "文科教师", "地理教师", "其他外语教师"]}, {"name": "幼少儿教师", "jobs": ["幼教", "托管老师", "早教老师", "保育员", "感统训练教师"]}, {"name": "教育行政", "jobs": ["教务管理", "校长/副校长", "班主任/辅导员", "教学管理", "园长/副园长", "就业老师"]}, {"name": "运动健身", "jobs": ["健身教练", "篮球教练", "跆拳道教练", "武术教练", "轮滑教练", "乒乓球教练", "足球教练", "羽毛球教练", "拳击教练", "台球教练/助教", "游泳教练", "瑜伽老师", "救生员", "普拉提老师", "体育/体能老师", "网球教练"]}, {"name": "文化艺术", "jobs": ["美术教师", "舞蹈老师", "书法教师", "音乐教师", "播音主持教师", "钢琴教师", "古筝教师", "吉他教师", "表演教师", "架子鼓老师", "围棋老师"]}, {"name": "科学探索培训", "jobs": ["乐高教师", "机器人教师", "少儿编程老师"]}, {"name": "职业培训", "jobs": ["培训师", "拓展培训", "IT培训讲师", "财会培训讲师"]}, {"name": "教育产品研发", "jobs": ["课程设计", "课程编辑", "培训策划"]}, {"name": "教培销售", "jobs": ["课程顾问", "留学顾问"]}, {"name": "其他教育培训职位", "jobs": ["其他教育培训职位"]}]}, {"name": "设计", "groups": [{"name": "视觉/交互设计", "jobs": ["平面设计", "美工", "设计师助理", "UI设计师", "视觉设计师", "广告设计", "UX/交互设计师", "用户研究", "包装设计", "修图师"]}, {"name": "环境设计", "jobs": ["室内设计", "软装设计师", "展览/展示设计", "陈列设计", "照明设计", "园林/景观设计", "舞美设计师", "CAD绘图员"]}, {"name": "工业/产品设计", "jobs": ["家具设计", "工业设计", "珠宝设计", "家具拆单员", "服装/纺织设计", "鞋类设计师"]}, {"name": "美术/3D/动画", "jobs": ["3D设计师", "插画师", "动画设计", "原画师", "漫画师"]}, {"name": "游戏设计", "jobs": ["游戏场景", "游戏角色", "游戏UI设计", "游戏特效", "游戏动作", "游戏主美术"]}, {"name": "设计管理", "jobs": ["设计总监/经理", "视觉设计总监/经理"]}]}, {"name": "房地产/建筑", "groups": [{"name": "工程管理", "jobs": ["建筑施工项目经理", "工程造价", "工程监理", "工程咨询", "施工员", "资料员", "材料员", "测绘/测量", "施工安全员", "工程检测员", "工程招投标", "成本工程师"]}, {"name": "装饰装修", "jobs": ["室内设计", "软装设计师", "装修项目经理", "装修造价"]}, {"name": "物业管理", "jobs": ["物业经理", "物业管理员", "综合维修工", "物业工程主管", "弱电工", "绿化工", "保安", "保安主管/队长", "消防中控员", "消防维保员"]}, {"name": "建筑/规划设计", "jobs": ["土木/土建/结构工程师", "园林/景观设计", "建筑设计师", "建筑工程师", "弱电工程师", "建筑机电工程师", "给排水工程师", "暖通工程师", "幕墙工程师", "BIM工程师", "消防工程师", "水利工程师", "城乡规划设计"]}, {"name": "房地产规划开发", "jobs": ["房地产项目管理", "房地产策划"]}, {"name": "房地产销售/招商", "jobs": ["置业顾问", "地产中介", "地产招商"]}, {"name": "建筑/装修工人", "jobs": ["电工", "焊工", "木工", "空调工", "油漆工", "电梯工", "泥瓦工", "水电工"]}]}, {"name": "直播", "groups": [{"name": "主播", "jobs": ["带货主播", "语音主播", "娱乐主播", "游戏主播", "主播"]}, {"name": "直播支持", "jobs": ["直播运营", "中控/场控/助播", "视频剪辑", "摄影/摄像师", "化妆/造型/服装"]}]}, {"name": "影视/传媒", "groups": [{"name": "直播", "jobs": ["带货主播", "语音主播", "娱乐主播", "游戏主播", "主播", "直播运营", "中控/场控/助播"]}, {"name": "影视", "jobs": ["化妆/造型/服装", "演员/配音员", "艺人助理", "主持人/DJ", "模特", "摄影/摄像师", "导演/编导", "经纪人/星探", "编剧", "制片人", "影视策划", "影视发行", "视频剪辑", "后期制作", "动画设计", "修图师", "灯光师", "录音/音效", "音频编辑", "影视特效", "剧本杀主持人", "儿童引导师", "剧本杀编剧", "舞美设计师"]}, {"name": "广告", "jobs": ["策划经理", "广告文案", "广告客户执行", "广告创意策划", "创意总监", "广告设计", "美术指导", "广告制作", "广告审核", "广告/会展项目经理"]}, {"name": "采编/写作/出版", "jobs": ["文案编辑", "作者/撰稿人", "编辑", "印刷排版", "录入员", "记者/采编", "网站编辑", "主编/副主编", "出版发行", "剧本杀编剧"]}]}, {"name": "市场/公关/广告", "groups": [{"name": "市场营销", "jobs": ["市场营销策划", "海外市场", "活动策划执行", "会务/会展执行", "会务/会展策划", "市场总监", "CMO"]}, {"name": "推广/投放", "jobs": ["市场推广/地推", "网络推广", "媒介投放", "媒介商务BD", "媒介专员", "媒介经理/总监", "信息流优化师", "SEO", "SEM"]}, {"name": "政府事务", "jobs": ["政府关系", "项目申报专员", "政策研究", "社工"]}, {"name": "公关", "jobs": ["品牌公关", "公关总监"]}, {"name": "广告", "jobs": ["策划经理", "广告文案", "广告客户执行", "广告创意策划", "创意总监", "广告设计", "美术指导", "广告制作", "广告审核", "广告/会展项目经理"]}, {"name": "调研分析", "jobs": ["市场调研", "选址开发", "商业数据分析"]}, {"name": "广告/会展销售", "jobs": ["广告销售", "会展活动销售", "会议活动销售"]}, {"name": "其他市场职位", "jobs": ["其他市场职位"]}]}, {"name": "物流/仓储/司机", "groups": [{"name": "物流/运输", "jobs": ["物流专员", "物流经理", "物流总监", "物流运营", "物流跟单", "调度员", "运输经理/主管", "跟车员", "水/空/陆运操作", "货代/物流销售", "物流/仓储项目经理", "集装箱管理"]}, {"name": "配送理货", "jobs": ["配/理/拣/发货", "配送员", "送餐员", "快递员", "搬运工/装卸工", "叉车工", "配送站长"]}, {"name": "驾驶员", "jobs": ["货运司机", "商务司机", "网约车司机", "代驾司机", "驾校教练", "客运司机", "无人机飞手"]}, {"name": "仓储", "jobs": ["仓库管理员", "仓库文员", "仓库主管/经理"]}, {"name": "供应链", "jobs": ["供应链专员", "供应链经理", "供应链总监", "生产计划/物料管理(PMC)"]}]}, {"name": "采购/贸易", "groups": [{"name": "采购", "jobs": ["采购专员/助理", "采购经理/主管", "采购工程师", "买手", "供应商质量工程师", "商品专员/助理", "采购总监", "招标专员", "投标专员", "商品经理/主管"]}, {"name": "外贸销售", "jobs": ["外贸业务员", "外贸经理", "海外销售"]}, {"name": "进出口贸易", "jobs": ["外贸跟单", "单证员", "报关/报检员"]}]}, {"name": "汽车", "groups": [{"name": "新能源汽车", "jobs": ["电池工程师", "电机工程师"]}, {"name": "汽车研发/制造", "jobs": ["汽车项目管理", "汽车质量工程师", "汽车工艺工程师", "汽车设计", "线束设计", "车身工程师", "汽车造型设计", "汽车零部件设计", "汽车电子工程师", "自动驾驶系统工程师", "动力系统工程师", "内外饰设计工程师", "底盘工程师", "总布置工程师"]}, {"name": "汽车服务", "jobs": ["汽车维修", "汽车美容", "洗车工", "汽车改装", "汽车服务顾问", "4S店店长/维修站长", "二手车评估师", "汽车查勘定损", "加油员"]}, {"name": "汽车销售", "jobs": ["汽车销售", "汽车配件销售"]}]}, {"name": "医疗健康", "groups": [{"name": "护士/护理", "jobs": ["护士", "导医", "护士长", "护工"]}, {"name": "医生/医技", "jobs": ["外科医生", "内科医生", "皮肤科医生", "妇产科医生", "儿科医生", "眼科医生", "精神心理科医生", "整形外科医生", "全科医生", "耳鼻喉科医生", "医学检验", "放射科医生", "超声科医生", "麻醉科医生", "病理科医生", "医生助理", "中医", "口腔科医生", "幼儿园保健医", "药剂师", "验光师", "医务管理", "其他医生职位", "医疗机构院长"]}, {"name": "理疗保健", "jobs": ["理疗师", "营养师/健康管理师", "针灸推拿", "康复治疗师", "产后康复师", "心理咨询师", "按摩师", "足疗师", "采耳师"]}, {"name": "药店", "jobs": ["药店店员", "执业药师/驻店药师", "药店店长"]}, {"name": "生物医药", "jobs": ["生物学研究人员", "医药研发", "生物信息工程师", "药品生产", "药品注册", "医药项目经理", "细胞培养员", "药理毒理研究员", "药物合成", "制剂研发", "药物分析", "医疗产品技术支持"]}, {"name": "临床试验", "jobs": ["临床协调员", "临床监查员", "临床项目经理", "临床数据分析", "临床医学经理/专员", "临床医学总监"]}, {"name": "医疗器械", "jobs": ["医疗器械生产/质量管理", "医疗器械研发", "医疗器械注册", "试剂研发"]}, {"name": "医疗销售", "jobs": ["医药代表", "医疗器械销售", "医美咨询", "健康顾问", "口腔咨询师"]}, {"name": "其他医疗健康职位", "jobs": ["医学编辑", "其他医疗健康职位"]}]}, {"name": "金融", "groups": [{"name": "银行", "jobs": ["银行客户经理", "银行大堂经理", "信贷专员"]}, {"name": "证券/基金/期货", "jobs": ["证券交易员", "卖方分析师", "买方分析师", "投资银行业务", "基金经理", "量化研究员"]}, {"name": "中后台", "jobs": ["风控", "合规稽查", "资信评估", "清算", "资产评估", "金融产品经理", "催收员"]}, {"name": "投融资", "jobs": ["投资经理", "投资助理", "行业研究", "融资", "投后管理", "并购", "投资总监/VP", "投资者关系/证券事务代表"]}, {"name": "保险", "jobs": ["保险理赔", "保险精算师"]}, {"name": "金融销售", "jobs": ["理财顾问", "保险顾问", "证券经纪人"]}]}, {"name": "项目管理", "groups": [{"name": "项目管理", "jobs": ["项目经理/主管", "项目专员/助理", "建筑施工项目经理", "装修项目经理", "软件项目经理", "房地产项目管理", "通信项目经理", "硬件项目经理", "咨询项目管理", "物流/仓储项目经理", "广告/会展项目经理", "汽车项目管理", "生产制造项目经理", "化工项目经理", "临床项目经理", "医药项目经理"]}]}, {"name": "咨询/翻译/法律", "groups": [{"name": "咨询/调研", "jobs": ["知识产权/专利/商标代理人", "项目申报专员", "咨询项目管理", "企业管理咨询", "战略咨询", "财务顾问", "IT咨询顾问", "咨询经理", "人力资源咨询顾问", "猎头顾问", "咨询总监", "市场调研", "数据分析师", "心理咨询师", "婚恋咨询师", "工程咨询"]}, {"name": "翻译", "jobs": ["英语翻译", "日语翻译", "韩语/朝鲜语翻译", "俄语翻译", "西班牙语翻译", "德语翻译", "法语翻译", "其他语种翻译"]}, {"name": "法律服务", "jobs": ["律师助理", "知识产权律师", "律师"]}]}, {"name": "能源/环保/农业", "groups": [{"name": "能源/地质", "jobs": ["光伏系统工程师", "风电/光伏运维工程师", "水利工程师", "地质工程师", "电力工程师"]}, {"name": "环保", "jobs": ["EHS工程师", "环境采样/检测员", "环评工程师", "环保工程师", "碳排放管理师"]}, {"name": "农/林/牧/渔", "jobs": ["农业/林业技术员", "饲养员", "养殖技术员", "畜牧兽医"]}]}, {"name": "高级管理", "groups": [{"name": "高级管理职位", "jobs": ["总裁/总经理/CEO", "副总裁/副总经理/VP", "总助/CEO助理/董事长助理", "区域负责人(辖多个分公司)", "分公司/代表处负责人", "董事会秘书", "联合创始人", "高级管理职位"]}]}, {"name": "其他", "groups": [{"name": "其他职位类别", "jobs": ["其他职位"]}]}];/* POSITIONS_END */
+function citiesOf(province){const group=REGIONS.find(item=>item.province===province);return group?group.cities.slice():[]}
+function placeOk(jobCity){
+ const province=$('province').value, city=$('city').value;
+ if(city) return jobCity===city;
+ if(!province) return true;
+ return citiesOf(province).includes(jobCity);
+}
+function fillCities(preferred){
+ const city=$('city'), names=$('province').value?citiesOf($('province').value):[];
+ city.replaceChildren(new Option('全部城市',''));
+ names.forEach(name=>city.add(new Option(name,name)));
+ city.value=[...city.options].some(o=>o.value===preferred)?preferred:'';
+}
+function fillPlaces(){
+ if(['province','city','job-major','job-group','job'].includes(document.activeElement&&document.activeElement.id)) return;
+ const province=$('province'), ready=province.dataset.ready==='1', old=province.value;
+ province.replaceChildren(new Option('全部省份',''));
+ REGIONS.forEach(group=>province.add(new Option(group.province,group.province)));
+ const want=ready?old:'四川';
+ province.value=[...province.options].some(o=>o.value===want)?want:'';
+ fillCities(ready?$('city').value:'成都');
+ province.dataset.ready='1';
+}
+function fillDistricts(){
+ const jobs=(data.jobs||[]).filter(j=>placeOk(j.city));
+ fill('district','全部区域',[...new Set(jobs.map(j=>j.district).filter(Boolean))].sort(),false);
+}
+function majorOf(){return POSITIONS.find(item=>item.name===$('job-major').value)}
+function groupOf(){const major=majorOf();if(!major)return null;return (major.groups||[]).find(item=>item.name===$('job-group').value)||null}
+function positionNames(){
+ const leaf=$('job').value;
+ if(leaf)return [leaf];
+ const group=groupOf();
+ if(group)return [group.name, ...(group.jobs||[])];
+ const major=majorOf();
+ if(!major)return [];
+ const names=[];
+ (major.groups||[]).forEach(group=>{names.push(group.name);(group.jobs||[]).forEach(name=>names.push(name))});
+ return names;
+}
+function titleHit(title, names){
+ const text=(title||'').toLowerCase();
+ return names.some(name=>{
+  const full=String(name).trim().toLowerCase();
+  if(full.length>=2 && text.includes(full)) return true;
+  return full.split('/').map(part=>part.trim()).filter(part=>part.length>=3).some(part=>text.includes(part));
+ });
+}
+function jobMatch(title){const names=positionNames();return !names.length||titleHit(title, names)}
+function crawlKeyword(){return $('job').value||$('job-group').value||''}
+function fillJobLeaves(preferred){
+ const box=$('job'), group=groupOf();
+ box.replaceChildren(new Option('全部岗位',''));
+ if(group)(group.jobs||[]).forEach(name=>box.add(new Option(name,name)));
+ box.value=[...box.options].some(option=>option.value===preferred)?preferred:'';
+}
+function fillJobGroups(preferredGroup, preferredJob){
+ const box=$('job-group'), major=majorOf();
+ box.replaceChildren(new Option('全部分类',''));
+ if(major)(major.groups||[]).forEach(group=>box.add(new Option(group.name, group.name)));
+ box.value=[...box.options].some(option=>option.value===preferredGroup)?preferredGroup:'';
+ fillJobLeaves(box.value?preferredJob:'');
+}
+function fillJobSelects(){
+ const majorBox=$('job-major');
+ if(['job-major','job-group','job'].includes(document.activeElement&&document.activeElement.id))return;
+ const ready=majorBox.dataset.ready==='1', oldMajor=majorBox.value, oldGroup=$('job-group').value, oldJob=$('job').value;
+ majorBox.replaceChildren(new Option('全部大类',''));
+ POSITIONS.forEach(item=>majorBox.add(new Option(item.name, item.name)));
+ majorBox.value=ready&&[...majorBox.options].some(option=>option.value===oldMajor)?oldMajor:'';
+ fillJobGroups(ready?oldGroup:'', ready?oldJob:'');
+ majorBox.dataset.ready='1';
+}
+function salaryMonthly(text){
+ if(!text) return null;
+ const raw=String(text), pay=raw.split('·')[0];
+ const nums=(pay.match(/[\d.]+/g)||[]).map(Number).filter(n=>!Number.isNaN(n));
+ if(!nums.length) return null;
+ const low=nums[0], months=(raw.match(/·(\d+)薪/)||[])[1];
+ if(/元\/时/.test(pay)) return low*8*22;
+ if(/元\/天/.test(pay)) return low*22;
+ if(/元\/周/.test(pay)) return low*4;
+ if(/K/i.test(pay)) return low*1000*(months?Number(months)/12:1);
+ return low;
+}
+function compareSalary(a,b,dir){
+ const av=salaryMonthly(a.salary), bv=salaryMonthly(b.salary);
+ if(av==null&&bv==null) return 0;
+ if(av==null) return 1;
+ if(bv==null) return -1;
+ return dir==='asc'?av-bv:bv-av;
+}
+async function startTask(){
+ const keyword=crawlKeyword(), note=$('task-status');
+ if(window.SNAPSHOT){note.textContent='这是导出的清单，双击打开不会发起采集。要采集请用本机页面。';return}
+ if(!keyword){note.textContent='请先选择岗位分类或具体岗位。';return}
+ if(($('province').value&&$('province').value!=='四川')||($('city').value&&$('city').value!=='成都')){note.textContent='当前采集只覆盖成都。请选择四川、成都后再开始。';return}
+ $('start-task').disabled=true;
+ note.textContent='正在按「'+scheduleLabel()+'」开始采集「'+keyword+'」…';
+ try{
+  await saveSchedule();
+  const res=await fetch('/collect',{method:'POST',headers:{'Content-Type':'application/json','X-Job-Run':'1'},body:JSON.stringify({keyword})});
+  const body=await res.json().catch(()=>({}));
+  note.textContent=body.message||body.error||(res.ok?'这一轮采集已结束':'没有完成');
+  await load();
+ }catch(e){note.textContent='采集服务没有连上。'}
+ $('start-task').disabled=false;
+}
+function fill(id,placeholder,values,missing){const el=$(id),old=el.value;el.replaceChildren(new Option(placeholder,''));values.forEach(v=>el.add(new Option(v,v)));if(missing)el.add(new Option('未采集','__missing__'));el.value=[...el.options].some(o=>o.value===old)?old:''}
+function cell(r,id){
+ if(id==='title'){const td=document.createElement('td'),a=document.createElement('a');a.textContent=r.title||'未提供';a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';td.append(a);return td}
+ if(id==='company')return text('td',r.company);
+ if(id==='salary')return text('td',r.salary,'salary');
+ if(id==='employment')return text('td',r.employmentType||'未采集');
+ if(id==='scale')return text('td',r.companyScale||'未采集');
+ if(id==='education')return text('td',r.education||'未提供');
+ if(id==='experience')return text('td',r.experience||'未提供');
+ if(id==='district')return text('td',r.district||'未提供');
+ if(id==='category')return text('td',(r.categories||[r.category]).filter(Boolean).join(' / ')||'未提供');
+ if(id==='seen')return text('td',fmt(r.lastSeen));
+ return text('td','');
+}
+function render(){
+ const q=$('search').value.trim().toLowerCase();
+ const cols=shown();
+ visible=data.jobs.filter(r=>{
+  if(q && !(r.title+' '+r.company).toLowerCase().includes(q))return false;
+  if(!jobMatch(r.title))return false;
+  if(!placeOk(r.city))return false;
+  if(!selected('district',r.district))return false;
+  if(!selected('employment',r.employmentType))return false;
+  if(!selected('education',r.education))return false;
+  if(!selected('scale',r.companyScale))return false;
+  return true;
+ });
+ const dir=$('salary-sort').value;
+ visible.sort((a,b)=>dir?compareSalary(a,b,dir):(b.lastSeen||'').localeCompare(a.lastSeen||''));
+ $('head').replaceChildren(...cols.map(c=>text('th',c.label)));
+ $('rows').replaceChildren();
+ if(!cols.length){const td=text('td','请至少勾选一列显示内容');td.colSpan=1;const tr=document.createElement('tr');tr.append(td);$('rows').append(tr)}
+ else if(!visible.length){const td=text('td','没有符合筛选条件的岗位');td.colSpan=cols.length;const tr=document.createElement('tr');tr.append(td);$('rows').append(tr)}
+ else for(const r of visible){const tr=document.createElement('tr');cols.forEach(c=>tr.append(cell(r,c.id)));$('rows').append(tr)}
+ $('count').textContent=`当前显示 ${visible.length} 条 / 共 ${data.jobs.length} 条`;
+}
+async function load(){
+ try{
+  let payload;
+  if(window.SNAPSHOT)payload=window.SNAPSHOT;
+  else{const r=await fetch('/api/jobs');if(!r.ok)throw Error('数据服务返回 '+r.status);payload=await r.json()}
+  data=payload;
+  const jobs=data.jobs||[];
+  fillPlaces();
+  fillJobSelects();
+  const types=(data.config.employmentTypes||['全职','实习','兼职']);
+  const extra=[...new Set(jobs.map(j=>j.employmentType).filter(v=>v&&!types.includes(v)))];
+  fill('employment','全部类型',[...types,...extra],jobs.some(j=>!j.employmentType));
+  fill('education','全部学历',[...new Set(jobs.map(j=>j.education).filter(Boolean))].sort(),false);
+  fill('scale','全部规模',[...new Set(jobs.map(j=>j.companyScale).filter(Boolean))].sort(),jobs.some(j=>!j.companyScale));
+  fillDistricts();
+  const limit=data.config.perKeywordLimit,pages=data.config.maxPagesPerKeyword||1;
+  $('scope').textContent=`点「开始定时爬取」后，按所填岗位名称采集成都清单。每种求职类型（${types.join('、')}）最多 ${limit} 条、最多 ${pages} 页。`;
+  $('total').textContent=jobs.length;
+  initSchedule(data.config||{});
+  const s=data.status||{};
+  if(window.SNAPSHOT)$('plan-hint').textContent='这份文件里的时间只显示在本页';
+  $('fetched').textContent=s.fetched??'—';
+  $('success').textContent=fmt(s.lastSuccess);
+  $('history').replaceChildren();
+  for(const h of data.history||[])$('history').append(text('p',`${fmt(h.startedAt)}　${h.state==='success'?'成功':h.state==='partial'?'部分完成':'失败'}${h.fetched!=null?'，获取 '+h.fetched+' 条，新增 '+(h.added??0)+' 条':''}`));
+  if(!data.history?.length)$('history').append(text('p','尚无本工作流运行记录'));
+  render();
+ }catch(e){$('total').textContent='—'}
+}
+const WEEK=['','周一','周二','周三','周四','周五','周六','周日'];
+let scheduleReady=false;
+function initSchedule(config){
+ if(!scheduleReady){
+  for(let h=0;h<24;h++)$('hour').add(new Option(String(h).padStart(2,'0')+':00',String(h)));
+  for(let d=1;d<=7;d++)$('weekday').add(new Option(WEEK[d],String(d)));
+  for(let d=1;d<=28;d++)$('monthday').add(new Option(d+'日',String(d)));
+  scheduleReady=true;
+ }
+ if(['freq','hour','weekday','monthday'].includes(document.activeElement&&document.activeElement.id))return;
+ $('freq').value=config.scheduleFrequency||'每天';
+ $('hour').value=String(config.scheduleHour??9);
+ $('weekday').value=String(config.scheduleWeekday||1);
+ $('monthday').value=String(config.scheduleMonthday||1);
+ showSchedule();
+}
+function scheduleLabel(){
+ const hour=String($('hour').value).padStart(2,'0')+':00';
+ if($('freq').value==='每周')return `每周${WEEK[$('weekday').value]} ${hour}（北京时间）`;
+ if($('freq').value==='每月')return `每月${$('monthday').value}日 ${hour}（北京时间）`;
+ return `每天 ${hour}（北京时间）`;
+}
+function showSchedule(){
+ $('week-field').hidden=$('freq').value!=='每周';
+ $('month-field').hidden=$('freq').value!=='每月';
+ const text=scheduleLabel();
+ $('plan').textContent=text.replace('（北京时间）','');
+ $('plan-text').textContent=text;
+}
+async function saveSchedule(){
+ showSchedule();
+ const body={frequency:$('freq').value,hour:Number($('hour').value),weekday:Number($('weekday').value),monthday:Number($('monthday').value)};
+ try{await fetch('/api/schedule',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}catch(e){}
+}
+loadCols();buildChooser();
+['freq','hour','weekday','monthday'].forEach(id=>$(id).addEventListener('change',saveSchedule));
+['search','district','employment','education','scale','salary-sort'].forEach(id=>$(id).addEventListener('input',render));
+$('province').addEventListener('change',()=>{fillCities('');fillDistricts();render()});
+$('city').addEventListener('change',()=>{fillDistricts();render()});
+$('job-major').addEventListener('change',()=>{fillJobGroups('','');render()});
+$('job-group').addEventListener('change',()=>{fillJobLeaves('');render()});
+$('job').addEventListener('change',render);
+$('start-task').addEventListener('click',startTask);
+$('refresh').onclick=load;
+$('export').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(visible,null,2)],{type:'application/json'}));a.href=u;a.download='成都岗位清单.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+load();if(!window.SNAPSHOT)setInterval(load,30000);
+</script></html>
